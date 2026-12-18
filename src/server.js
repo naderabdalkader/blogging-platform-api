@@ -1,5 +1,7 @@
 /* this file must be work as the controler and server side and main app */
 const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
 //is to get the node http object to make the file work on server or to create a new server i don't know approximotly like that
 const {
   getAllPosts,
@@ -106,6 +108,18 @@ const server = http.createServer((req, res) => {
     }
     res.statusCode = 204;
     res.end();
+    return;
+  } else if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
+    // Serve the web UI (public/index.html) from the same server.
+    fs.readFile(path.join(__dirname, "..", "public", "index.html"), (err, page) => {
+      if (err) {
+        sendJson(res, 404, { error: "Not found" });
+        return;
+      }
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end(page);
+    });
     return;
   }
   sendJson(res, 404, { error: "Not found" });

@@ -10,6 +10,8 @@ node src/server.js
 
 The server listens on http://localhost:3000 and creates `blog.db` automatically.
 
+Open http://localhost:3000 in your browser for the dark web UI (list, search, create, edit and delete posts).
+
 ## Endpoints
 
 - `POST /posts` — create a post (`title`, `content`, `category`, `tags`)
